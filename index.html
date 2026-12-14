@@ -1,10 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Spa 118 | Private Reservations</title><style>
-:root{--ink:#344735;--sage:#e5eadc;--paper:#fffdf6;--line:#a7b29a}*{box-sizing:border-box}body{margin:0;background:#e9ecdf;color:var(--ink);font:16px Georgia,serif}main{max-width:620px;margin:28px auto;padding:32px;background:var(--paper);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-8px;box-shadow:0 12px 40px #34473518}header{text-align:center}h1{font-size:56px;font-weight:normal;font-style:italic;margin:5px 0}small,.eyebrow{font:11px system-ui;letter-spacing:2px;text-transform:uppercase}h2{font-weight:normal;font-size:25px}p{line-height:1.6}fieldset{border:0;padding:0;margin:24px 0}legend{font-size:20px;margin-bottom:10px}label.option{display:flex;gap:12px;align-items:center;border:1px solid #d5dccb;border-radius:8px;padding:14px;margin:8px 0;cursor:pointer}label.option:has(input:checked){background:var(--sage);border-color:var(--ink)}input[type=radio]{accent-color:var(--ink);width:18px;height:18px;flex:none}span.desc{display:block;font:13px system-ui;color:#63705e;margin-top:5px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}input[type=date],input[type=time],textarea{display:block;width:100%;min-width:0;border:1px solid var(--line);border-radius:6px;padding:12px;font:16px system-ui;background:white;color:var(--ink);margin:8px 0}button{width:100%;padding:17px;border:0;border-radius:6px;background:var(--ink);color:white;font:16px Georgia;cursor:pointer}button:disabled{opacity:.55;cursor:wait}footer{text-align:center;margin-top:24px;font-style:italic}#status{padding:12px;background:var(--sage);border-radius:6px}svg{width:90px;height:45px}hr{border:0;border-top:1px solid var(--line);margin:24px 0}@media(max-width:480px){main{margin:10px;padding:24px}h1{font-size:46px}.pair{grid-template-columns:1fr}}
-</style></head><body><main><header><svg viewBox="0 0 100 50" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M50 44Q15 43 7 12Q35 12 50 44Q85 43 93 12Q65 12 50 44M50 44Q26 21 50 2Q74 21 50 44M50 44Q20 50 2 30Q30 28 50 44Q80 50 98 30Q70 28 50 44"/></svg><h1>Spa 118</h1><div class="eyebrow">The private spa at Belmar Groves</div><hr><h2>Welcome, beautiful Sadie.</h2><p><i>A little sanctuary created just for you.</i><br>Choose your moment of peace. I'll take care of the rest.</p></header><form id="booking"><fieldset><legend>01 · Your experience</legend><label class="option"><input type="radio" name="Duration" value="15 minutes — A Moment of Peace" required><span>15 min · A Moment of Peace<span class="desc">A little time just for you.</span></span></label><label class="option"><input type="radio" name="Duration" value="30 minutes — A Little Escape"><span>30 min · A Little Escape</span></label><label class="option"><input type="radio" name="Duration" value="60 minutes — Complete Relaxation" checked><span>60 min · Complete Relaxation</span></label><label class="option"><input type="radio" name="Duration" value="90 minutes — The Ultimate Indulgence"><span>90 min · The Ultimate Indulgence</span></label></fieldset><fieldset><legend>02 · Your signature ritual</legend><label class="option"><input type="radio" name="Ritual" value="Restore — Arnica and ginger" required><span>The Restore Ritual<span class="desc">Arnica &amp; ginger · For tired muscles</span></span></label><label class="option"><input type="radio" name="Ritual" value="Serenity — Lavender" checked><span>The Serenity Ritual<span class="desc">Lavender · A peaceful escape</span></span></label><label class="option"><input type="radio" name="Ritual" value="Renewal — Ginger"><span>The Renewal Ritual<span class="desc">Ginger · Warmth and comfort</span></span></label></fieldset><fieldset><legend>03 · Reserve your time</legend><div class="pair"><label>Preferred date<input id="date" type="date" name="Date" required></label><label>Preferred time<input id="time" type="time" name="Time" required></label></div><small>Mountain time · Subject to Brittany's confirmation</small></fieldset><fieldset><legend>04 · Make it yours</legend><label>Areas of focus or special requests<textarea name="Requests" rows="3" maxlength="500" placeholder="How can I take care of you?"></textarea></label></fieldset><input type="hidden" name="_subject" value="Spa 118 — New appointment request"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none"><p>Complimentary, always ♡</p><button id="send" type="submit">Request my appointment</button><p id="status" role="status" hidden></p></form><footer>No expiration date. Just whenever you want to be cared for.<br><br>With love, Brittany ♡</footer></main><script>
-// Replace this placeholder with your activated FormSubmit email or opaque token before publishing.
-const recipient = const recipient = '2fb9a932ec01631bc6ff9a1aac1da6ba';
-const form=document.getElementById('booking'),status=document.getElementById('status'),btn=document.getElementById('send');
-const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const part=t=>today.find(p=>p.type===t).value;document.getElementById('date').min=`${part('year')}-${part('month')}-${part('day')}`;
-function message(s){status.hidden=false;status.textContent=s;}
-form.addEventListener('submit',async e=>{e.preventDefault();if(recipient.startsWith('REPLACE_')){message('Preview mode: no request was sent. Brittany needs to connect the booking email first.');return;}btn.disabled=true;message('Sending your request…');try{const res=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(recipient),{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});const data=await res.json();if(!res.ok||String(data.success)!=='true')throw Error('Submission failed');message('Your request was submitted. Brittany will confirm your appointment personally. ♡');form.reset();}catch(err){message('Your request could not be confirmed as sent. Please try again or contact Brittany directly.');}finally{btn.disabled=false;}});
-</script></body></html>
+Spa 118
+THE PRIVATE SPA AT BELMAR GROVES
+
+Welcome, beautiful Sadie.
+A little sanctuary created just for you. Choose your moment of peace. I'll take care of the rest.
+01 · Your experience
+
+15 min · A Moment of Peace
+A little time just for you.
+
+30 min · A Little Escape
+
+60 min · Complete Relaxation
+
+90 min · The Ultimate Indulgence
+02 · Your signature ritual
+
+The Restore Ritual
+Arnica & ginger · For tired muscles
+
+The Serenity Ritual
+Lavender · A peaceful escape
+
+The Renewal Ritual
+Ginger · Warmth and comfort
+03 · Reserve your time
+Preferred date
+
+Preferred time
+
+MOUNTAIN TIME · SUBJECT TO BRITTANY'S CONFIRMATION
+04 · Make it yours
+Areas of focus or special requests
+Complimentary, always ♡
+Request my appointment
+No expiration date. Just whenever you want to be cared for.
+
+With love, Brittany ♡
